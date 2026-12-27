@@ -1,13 +1,23 @@
-# 六境成片 · Muse 2 ｜ 把东方器物穿在身上
+# 六境成片 ｜ 把东方器物穿在身上
 
 > 一只青花盏举到胸前。下一拍，盏口的圆弧接上了黑漆团扇的金边。  
 > 扇面一掠，朱红退去，纸屏上的竹影落在了衣袖上。
 
 **《东方雅物》是一支 30 秒、无对白的新中式时装短片。** 同一位女子走过六重景致。瓷上的钴蓝成了裙裾上的花枝，漆器的金纹绣上了肩背，白玉的温润留在最后一次抬眼里。
 
-这套 Skill 带你用 Muse Video 2 拍出这样的短片。给它一个主题，它会和你一起选定主角，设计六个镜头的造型与动作，先试拍最难的 5 秒，再把通过的镜头剪成有题名、有配乐的成片。已有视频也可以直接剪。
+这套 Skill 默认用原片同款 **Muse Video 2**，也可以[按预算和素材选其他视频模型](#视频模型怎么选)。给它一个主题，它会和你一起选定主角，设计六个镜头的造型与动作，先试拍最难的 5 秒，再把通过的镜头剪成有题名、有配乐的成片。已有视频也可以直接剪。
 
-**[下载 Skill 安装包](https://github.com/0xMomo-NGClubs/muse-six-scenes/releases/latest/download/muse-six-scenes-v1.0.zip)** · [版本说明](https://github.com/0xMomo-NGClubs/muse-six-scenes/releases/latest) · [新手使用卡](quickstart.md)
+**[下载 Skill 安装包](https://github.com/0xMomo-NGClubs/muse-six-scenes/releases/download/v1.1.0/muse-six-scenes-v1.1.zip)** · [版本说明](https://github.com/0xMomo-NGClubs/muse-six-scenes/releases/latest) · [新手使用卡](quickstart.md)
+
+## 先看成片 · 《东方雅物》
+
+![六境成片截图，上排青花、大漆、竹影，下排敦煌、烟雨、玉韵](showcase/six-scenes.jpg)
+
+**[下载 30 秒有声完整版 MP4 · 720p / 24 fps](https://github.com/0xMomo-NGClubs/muse-six-scenes/releases/download/v1.1.0/oriental-six-scenes.mp4)**　｜　[单独打开静音预览](showcase/film-30s.webp)
+
+下面是完整 30 秒的静音循环预览。想听脚步、扇面轻响和雨声如何接住拨弦，请打开上方有声版。
+
+[![《东方雅物》30 秒动态预览，点击下载有声 MP4](showcase/film-30s.webp)](https://github.com/0xMomo-NGClubs/muse-six-scenes/releases/download/v1.1.0/oriental-six-scenes.mp4)
 
 ## 《东方雅物》的三十秒
 
@@ -51,6 +61,22 @@
 
 [翻看六境导演手册](references/direct.md) · [查看转场时间线与混音方法](references/edit.md)
 
+## 视频模型怎么选
+
+没有偏好时默认用 **Muse Video 2**，和《东方雅物》示例相同。想先省预算，可以让助手拿同一条 5 秒分镜，先比较 Muse 和 MiniMax 的报价，不提交生成。
+
+| 你的目标 | 建议先看 | 试镜时重点检查 |
+| --- | --- | --- |
+| 按示例拍人物与衣料 | [Muse Video 2](https://www.zzai.app/docs/muse-video.html) · 默认 | 用定妆图作参考，看转身后是否仍像同一个人、水袖能否扫过镜头 |
+| 低成本试动作 | [MiniMax H3 ComfyUI Max](https://www.zzai.app/docs/minimax-h3-drama.html) | 先报低清试镜价，再单报成片档。看看走位和挥袖是否值得继续 |
+| 明确规定动作的起点和落点 | [可灵 Kling 4.5 Preview](https://www.zzai.app/docs/kling-4.html) | 给出抬盏和回眸的首尾画面，检查过渡是否连贯 |
+| 想同时参考人物、衣服、器物 | [HappyWan](https://www.zzai.app/docs/happywan.html) | 分开指定每张参考图的作用，检查纹样、手势和道具 |
+| 想用动作片段或多种素材试镜 | [Seedance 2.6 Flash](https://www.zzai.app/docs/seedance-2-6.html) | 按输入选图生或多模态，先试最难的一次转身 |
+
+可以直接说「我想拍敦煌飘带，先比较同款和省预算两种拍法。列出 5 秒样片和六镜成片各要多少钱，先别生成。」
+
+各模型的可用模式、分辨率和费用以当前账户为准。选定模型后先确认预算，不会因为某条线路不可用就自动换到另一条。
+
 ## 从哪里开始
 
 | 你手上有 | 下一步 |
@@ -76,7 +102,7 @@
 
 ## 没有生图和视频工具时
 
-可通过 [ZZAI 邀请链接](https://0xmomo.com/zzai) 注册。此为作者推荐链接，推荐人可能获得奖励。已有工具可以跳过。注册可选 Google 或邮箱验证，随后打开 [助手接入](https://www.zzai.app/console/agent-connect)，按客户端设置预算、单次上限和权限。Codex 推荐登录授权，无需另办普通 API Key。告诉助手你用的设备和客户端，它会引导你完成本地连接。先让它「只检查连接、余额和 Muse 2 权限，不生成」。密码、验证码和密钥都不要发到对话里。
+可通过 [ZZAI 邀请链接](https://0xmomo.com/zzai) 注册。此为作者推荐链接，推荐人可能获得奖励。已有工具可以跳过。注册可选 Google 或邮箱验证，随后打开 [助手接入](https://www.zzai.app/console/agent-connect)，按客户端设置预算、单次上限和权限。Codex 推荐登录授权，无需另办普通 API Key。告诉助手你用的设备和客户端，它会引导你完成本地连接。先让它「只检查连接、余额和所选模型权限，不生成」。密码、验证码和密钥都不要发到对话里。
 
 生成服务按实际使用计费。使用自己的素材和许可，别上传敏感文件。默认案例为 30 秒横版，程序化后期需要 Python 和 FFmpeg，动态题名还用到 HyperFrames、GSAP 及可用的中文字体。包内含方法、可编辑工程模板和制作工具，不含素材、配乐、字体、账户或额度。
 
@@ -85,3 +111,9 @@
 - [接入指引](references/zzai.md) 分开说明助手连接与普通 API。已有平台或本地素材可跳过注册。
 - [后期与验收](references/edit.md) 提供完整动画和无字预览两条路径。默认模板为 1280×720、24 fps、30 秒，其他画幅需重新编排。
 - 安装包不含账号、密钥、原片、音乐、字体或第三方库。后期脚本在本地处理文件。选择云端生成时，先确认上传范围、计费与素材授权。请勿将私人素材、配置、签名下载地址或含凭证的日志附到公开 Issue。
+
+## 灵感与致谢
+
+这套 Skill 的创作思路受到 [Manna（@MannaAGI）](https://x.com/MannaAGI) 分享的[《东方霓裳》30 秒中式汉服时尚大片提示词教程](https://x.com/MannaAGI/status/2134481610988990646)启发。感谢 Manna 把造型、运镜与节奏拆解成可供大家学习的步骤。
+
+我们从这篇[教程原文](https://x.com/i/article/2134473125677125632)出发，把《东方雅物》的六个镜头串在器物与衣料之间，从青花盏的圆弧、竹影下的水袖，一直拍到白玉般的收尾。

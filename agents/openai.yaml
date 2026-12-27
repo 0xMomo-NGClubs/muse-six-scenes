@@ -1,4 +1,4 @@
 interface:
-  display_name: "六境成片 · Muse 2"
-  short_description: "对话选主题，按需接入 ZZAI，从人物定妆和六镜生成到配乐剪辑与验收"
+  display_name: "六境成片 · 东方雅物"
+  short_description: "以 Muse Video 2 为默认，按预算和参考素材选模型并完成六境短片"
   default_prompt: "请用 $muse-six-scenes 带我做一支东方雅物风格的短片，先确认我有哪些素材和工具。"
