@@ -1,0 +1,17 @@
+[0:a]aresample=48000,asplit=3[aa][bb][cc];
+[aa]atrim=start=0.045:end=13.92,asetpts=PTS-STARTPTS,afade=in:d=0.18,afade=out:st=13.41:d=0.46:curve=qsin,volume=0.87,asplit=2[open][stem];
+[stem]atrim=start=13.21,asetpts=PTS-STARTPTS,afade=in:d=0.16,lowpass=f=3700,aecho=0.5:0.66:147|278|428|597|761|957|1187|1445|1684|1922|2214:0.55|0.51|0.42|0.38|0.31|0.27|0.22|0.19|0.13|0.1|0.06,adelay=13210:all=1[tail];
+[bb]atrim=start=90.48:end=100.03,asetpts=PTS-STARTPTS,afade=in:d=0.21,afade=out:st=9.29:d=0.25,volume='0.71-0.21*clip((t-4.4)/0.48,0,1)':eval=frame,equalizer=f=3600:t=q:w=1.1:g=-2,adelay=15770:all=1[dance];
+[cc]atrim=start=170.565:end=175.42,asetpts=PTS-STARTPTS,afade=in:d=0.12,afade=out:st=4.02:d=0.79,volume=0.96,adelay=25188:all=1[jade];
+[1:a]atrim=end=3.95,highpass=f=95,volume=10dB,afade=in:d=0.07,afade=out:st=3.1:d=0.8[steps];
+[2:a]atrim=end=4.5,highpass=f=150,volume=16dB,afade=in:d=0.1,afade=out:st=4:d=0.49,adelay=4667:all=1[fan];
+[3:a]asplit=2[t1][t2];
+[t1]atrim=start=0.49:end=4.44,asetpts=PTS-STARTPTS,highpass=f=160,volume=-9dB,afade=in:d=0.28,afade=out:st=3:d=0.9,adelay=9490:all=1[bam];
+[t2]atrim=start=1.6:end=3.7,asetpts=PTS-STARTPTS,lowpass=f=630,volume=-11dB,afade=in:d=0.49,afade=out:st=1:d=1.07,adelay=8580:all=1[pan];
+[4:a]asplit=2[r1][r2];
+[r1]atrim=end=4.8,highpass=f=98,volume=4dB,afade=in:d=0.07,afade=out:st=4.12:d=0.64,adelay=16000:all=1[wind];
+[r2]atrim=start=2.1:end=4.65,asetpts=PTS-STARTPTS,areverse,lowpass=f=2800,volume=5dB,afade=in:d=0.55,afade=out:st=2.33:d=0.21,adelay=13510:all=1[reveal];
+[5:a]asplit=2[w1][w2];
+[w1]atrim=end=4.99,highpass=f=185,volume='0.47-0.47*clip((t-1.11)/0.17,0,1)*clip((2.91-t)/0.28,0,1)':eval=frame,afade=in:d=0.03,afade=out:st=4.39:d=0.59,adelay=20525:all=1[water];
+[w2]atrim=start=3.2:end=4.96,asetpts=PTS-STARTPTS,highpass=f=1100,volume=-10dB,afade=in:d=0.53,afade=out:st=1.03:d=0.7,adelay=19840:all=1[rain];
+[open][tail][dance][jade][steps][fan][bam][pan][wind][reveal][water][rain]amix=inputs=12:normalize=0,aresample=48000,atrim=end_sample=1440000,afade=out:st=29.64:d=0.35,alimiter=limit=0.79:attack=4:release=80:level=0:latency=1[out]

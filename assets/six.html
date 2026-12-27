@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><title>东方雅物 · 六境 | 逐水</title>
+<script src="assets/gsap.min.js"></script>
+<style>
+@font-face{font-family:bei;src:url("assets/WeibeiSC-Bold.otf")}
+
+*{box-sizing:border-box}
+html,body{margin:0;background:#060b12;overflow:hidden}
+#stage{position:relative;isolation:isolate;width:1280px;height:720px;overflow:hidden}
+video,.full{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+video{z-index:1}
+#textile,#rain{z-index:3}
+#textile{mask-image:linear-gradient(108deg,black 33%,rgba(0,0,0,.86) 42%,rgba(0,0,0,.14) 56%,transparent 67%);mask-size:370% 100%;mask-repeat:no-repeat}
+#ink{z-index:4;background:linear-gradient(165deg,rgba(14,13,9,.29),rgba(16,12,8,.57),rgba(12,8,5,.32))}
+#light{z-index:5;background:linear-gradient(119deg,transparent 29%,rgba(251,203,134,.27) 48%,transparent 64%);mix-blend-mode:screen}
+#shadow{z-index:5;width:220%;left:-60%;background:linear-gradient(98deg,transparent 3%,#081423 39%,#081423 60%,transparent 97%)}
+.name{position:absolute;z-index:8;width:90px;height:230px;text-align:center;font:normal 70px/1.1 bei;color:var(--pigment);text-shadow:0 1px 7px var(--shade)}
+#poem2{background:radial-gradient(ellipse 67px 164px at 50% 45%,rgba(250,235,208,.90) 0%,rgba(250,235,208,.77) 45%,transparent 100%);width:158px;height:334px;margin:-58px 0 0 -34px;padding-top:58px;opacity:0}
+.name b{display:block;font-weight:400}
+.name i{display:block;margin:16px auto 0;font:normal 22px/31px bei;border:1.4px solid currentColor;border-radius:2px;width:30px;height:34px;opacity:.95}
+#title{z-index:7;display:flex;align-items:center;justify-content:center;gap:61px;color:#fff2d9;font:normal 151px/1.15 bei;text-shadow:0 3px 27px #1c0f0cab}
+#title span{display:block}
+#black{background:#04080d;z-index:10}
+</style></head>
+<body>
+<div id="stage" data-composition-id="yawu-flow" data-width="1280" data-height="720" data-fps="24" data-duration="30" data-layout-allow-overflow data-layout-allow-overlap>
+<audio id="mix" class="clip" src="assets/score.wav" data-start="0" data-duration="30" data-track-index="7"></audio>
+<video id="porcelain" class="clip" src="assets/01.mp4" muted playsinline data-start="0.00000000" data-duration="4.66666667" data-track-index="1"></video>
+<video id="lacquer" class="clip" src="assets/pan.mp4" muted playsinline data-start="4.66666667" data-duration="8.66666667" data-track-index="1"></video>
+<video id="textile" class="clip" src="assets/bridge.mp4" muted playsinline data-start="13.00000000" data-duration="3.00000000" data-track-index="2"></video>
+<video id="dune" class="clip" src="assets/04.mp4" muted playsinline data-start="16.00000000" data-duration="4.66666667" data-track-index="1"></video>
+<video id="rain" class="clip" src="assets/05.mp4" muted playsinline data-start="20.66666667" data-duration="4.66666667" data-track-index="1"></video>
+<video id="jade" class="clip" src="assets/06.mp4" muted playsinline data-start="25.33333333" data-duration="4.66666667" data-track-index="1"></video>
+<div class="full" id="ink"></div><div class="full" id="light"></div>
+<div class="full" id="shadow"></div>
+<div id="poem0" class="name" style="left:161px;top:198px;--pigment:#15385e;--shade:#ffffff55"><b>青</b><b>花</b><i>壹</i></div>
+<div id="poem1" class="name" style="left:1011px;top:217px;--pigment:#ffda91;--shade:#27070099"><b>大</b><b>漆</b><i>贰</i></div>
+<div id="poem2" class="name" style="left:146px;top:208px;--pigment:#332a20;--shade:#ffeedc99"><b>竹</b><b>影</b><i>叁</i></div>
+<div id="poem3" class="name" style="left:1034px;top:170px;--pigment:#fff0c7;--shade:#250b0099"><b>敦</b><b>煌</b><i>肆</i></div>
+<div id="poem4" class="name" style="left:118px;top:218px;--pigment:#eef4f5;--shade:#041827ce"><b>烟</b><b>雨</b><i>伍</i></div>
+<div id="poem5" class="name" style="left:991px;top:223px;--pigment:#e3ebde;--shade:#030b18c9"><b>玉</b><b>韵</b><i>陆</i></div>
+<div class="full" id="title" aria-label="东方雅物"><span>东</span><span>方</span><span>雅</span><span>物</span></div>
+<div class="full" id="black"></div>
+</div>
+<script>
+const tl=gsap.timeline({paused:true}),f=n=>n/24;
+// Match the centre of the porcelain cup to the centre of the fan.
+tl.fromTo('#porcelain',{scale:1.08},{scale:1,duration:f(90),ease:'sine.out'},0)
+  .to('#porcelain',{scale:1.63,x:133,y:-53,duration:f(13),ease:'power2.in'},f(99))
+  .fromTo('#lacquer',{scale:1.25,x:26,y:-29},{scale:1,x:0,y:0,duration:f(16),ease:'power3.out'},f(112));
+// Silk sweeps over the last bamboo portrait; the suspended title rides the hand-off to gold.
+tl.fromTo('#textile',{maskPosition:'100% 50%'},
+ {maskPosition:'0% 50%',duration:f(8),ease:'sine.inOut'},f(312))
+ .fromTo('#ink',{opacity:0},{opacity:1,duration:f(9)},f(312))
+ .fromTo('#textile',{scale:1.18},{scale:1.01,ease:'sine.inOut',duration:f(71)},f(312))
+ .fromTo('#title span',{opacity:0,y:18,clipPath:'inset(0 0 100% 0)'},{opacity:1,y:0,clipPath:'inset(0 0 0% 0)',stagger:f(2),duration:f(11),ease:'power2.out'},f(320))
+ .fromTo('#title',{scale:.929},{scale:1.03,duration:f(63),ease:'sine.inOut'},f(320))
+ .fromTo('#light',{opacity:0,x:-870},{opacity:1,x:0,duration:f(13)},f(349))
+ .to('#light',{opacity:0,x:860,duration:f(17)},f(362))
+ .to('#title span',{opacity:0,y:-14,duration:f(7),stagger:f(1),ease:'power2.in'},f(373))
+ .to('#ink',{opacity:0,duration:f(10)},f(374));
+tl.fromTo('#dune',{scale:1.23,x:-38,y:18},{scale:1,x:0,y:0,duration:f(21),ease:'power3.out'},f(384))
+ .to('#dune',{scale:1.32,x:-143,y:-105,duration:f(11),ease:'power2.in'},f(485))
+ .fromTo('#rain',{scale:1.33,x:-145,y:-109},{scale:1,x:0,y:0,duration:f(19),ease:'power3.out'},f(496));
+// The umbrella portrait yields to the same eye line in shade.
+tl.to('#rain',{scale:1.29,x:-161,y:-30,duration:f(23),ease:'sine.inOut'},f(585))
+ .fromTo('#shadow',{x:-1660,opacity:0},{x:0,opacity:.70,duration:f(10),ease:'power2.in'},f(598))
+ .to('#shadow',{x:1660,opacity:0,duration:f(11),ease:'power2.out'},f(608))
+ .fromTo('#jade',{scale:1.27,x:153,y:72},{scale:1,x:0,y:0,duration:f(50),ease:'power2.out'},f(608));
+tl.to('#poem2',{opacity:1,duration:f(8)},f(232));
+tl.fromTo('#poem0 > *',{opacity:0,y:14},{opacity:1,y:0,stagger:f(2),duration:f(9),ease:'power2.out'},f(15)).to('#poem0',{opacity:0,y:-7,duration:f(8),ease:'sine.in'},f(73));
+tl.fromTo('#poem1 > *',{opacity:0,y:14},{opacity:1,y:0,stagger:f(2),duration:f(9),ease:'power2.out'},f(136)).to('#poem1',{opacity:0,y:-7,duration:f(8),ease:'sine.in'},f(195));
+tl.fromTo('#poem2 > *',{opacity:0,y:14},{opacity:1,y:0,stagger:f(2),duration:f(9),ease:'power2.out'},f(232)).to('#poem2',{opacity:0,y:-7,duration:f(8),ease:'sine.in'},f(264));
+tl.fromTo('#poem3 > *',{opacity:0,y:14},{opacity:1,y:0,stagger:f(2),duration:f(9),ease:'power2.out'},f(395)).to('#poem3',{opacity:0,y:-7,duration:f(8),ease:'sine.in'},f(434));
+tl.fromTo('#poem4 > *',{opacity:0,y:14},{opacity:1,y:0,stagger:f(2),duration:f(9),ease:'power2.out'},f(519)).to('#poem4',{opacity:0,y:-7,duration:f(8),ease:'sine.in'},f(562));
+tl.fromTo('#poem5 > *',{opacity:0,y:14},{opacity:1,y:0,stagger:f(2),duration:f(9),ease:'power2.out'},f(633)).to('#poem5',{opacity:0,y:-7,duration:f(8),ease:'sine.in'},f(685));
+tl.fromTo('#black',{opacity:0},{opacity:1,duration:f(15),ease:'sine.inOut'},f(704));
+window.__timelines=window.__timelines||{};window.__timelines['yawu-flow']=tl;
+</script>
+</body></html>
